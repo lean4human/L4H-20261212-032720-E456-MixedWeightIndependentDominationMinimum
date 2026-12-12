@@ -24,6 +24,30 @@
           "value": "该闭式给出乘积权重的因子同时分布在一的两侧时，极大相交族的最小总权重。"
         }
       },
+      "review": {
+        "boundary_cases": "A size of two is allowed. Factors equal to one remain in the complement of the strictly subunit coordinates. The inner sum includes the empty and full subsets of the subunit coordinates. The feasible types exclude both the empty set and the full ground set.",
+        "correspondence": {
+          "conclusion": "For each input in this domain, the displayed product and sum expression is attained by one feasible family and is at most the total weight of every feasible family.",
+          "correspondence": "Lean uses all labels of the finite coordinate type, filters out the empty and full subsets, and uses the intersection condition for independence in the disjointness graph. An attained lower bound gives exactly the minimum defined in the paper.",
+          "definitions": "Definition Two dot Two gives the disjointness graph of nonempty proper subsets. Section Four interprets the positive real objective as the least sum of type weights over inclusion-maximal intersecting families.",
+          "hypotheses": "The ground set has at least two coordinates. The scale and every factor are positive real numbers. One factor is strictly below one and one is strictly above one. Other factors may equal one.",
+          "reviewer": "site-review-RFQM0HvlZrI0k335K78w9F_Y9_uOZMHN0dSjatenPH0",
+          "scope": "The frozen target covers the whole mixed domain of the single original question. The closed expression comes from the fixed Trureturing result. The paper answers the two unmixed domains in Theorem Four dot Four and Proposition Six dot Five.",
+          "source_statement": "Elham Mehdi-Nezhad asks for the weighted independent domination number in Problem Seven dot Two of the first arXiv version, under positive multiplicative weights with at least one factor strictly on each side of one."
+        },
+        "dependencies": "The frozen target is stated using Mathlib finite sets, reals, intersection, sums and products. The first arXiv version supplies the question and the definitions. The prior-solution citation identifies the separate pinned Trureturing theorem used in the proof adapter.",
+        "domains": "The size is a natural number with lower bound two. The scale and weights are real. Coordinate subsets and families are finite, and maximality ranges over all intersecting extensions within the proper type family.",
+        "evidence": {
+          "audit_sha256": "7f47d57b60e0025d397be8104b29c6ea8af5c64547fcfda388ddcf1724c305ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92ab0b57c64186950b01735db5f6c44b58e122fba87bf9de9434cd9d9f804165"
+        },
+        "nonvacuity": "Two coordinates with factors one half and two and with scale one satisfy the mixed assumptions. A family consisting of either singleton type is maximal at this size. The general attainment clause supplies feasibility at the displayed value for every allowed input.",
+        "preparer": "site-publication-f151e3851eb276372450434999367987695dbba6",
+        "reviewer": "site-review-RFQM0HvlZrI0k335K78w9F_Y9_uOZMHN0dSjatenPH0",
+        "source_sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1",
+        "target_digest": "3c7e43687ca8ff268a3183b0a1e5a216bb17b727ee3f28232563002ccf44fca9"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "f151e3851eb276372450434999367987695dbba6",
         "sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c7e43687ca8ff268a3183b0a1e5a216bb17b727ee3f28232563002ccf44fca9"
     }
   }
