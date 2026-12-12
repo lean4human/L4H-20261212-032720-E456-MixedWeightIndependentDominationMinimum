@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-032720-E456-MixedWeightIndependentDominationMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the weighted independent domination number $i(\\mathfrak{T}_k[w])$ for the mixed multiplicative weights in the assumptions.\n\nLet $L=\\{j\\in U:t_j<1\\}$ and $H=U\\setminus L$. Write $t_B=\\prod_{j\\in B}t_j$, with $t_\\varnothing=1$. Establish the closed form\n$$\ni(\\mathfrak{T}_k[w]) =\n\\frac{c}{2}\\left(\\prod_{j\\in H}(1+t_j)\\right)\n\\sum_{B\\subseteq L}\\min\\{t_B,t_{L\\setminus B}\\}\n- c\\,t_U.\n$$\nProve that the displayed value is attained by a maximal intersecting family and is a lower bound for the weight of every maximal intersecting family.",
+          "title": "Exact independent domination number for mixed multiplicative weights",
+          "value": "The closed form evaluates the minimum total weight of a maximal intersecting family for arbitrary positive multiplicative weights with factors on both sides of one."
+        },
+        "zh": {
+          "statement": "求下述混合乘积权重下的加权独立支配数 $i(\\mathfrak{T}_k[w])$。\n\n令 $L=\\{j\\in U:t_j<1\\}$，$H=U\\setminus L$。记 $t_B=\\prod_{j\\in B}t_j$，约定 $t_\\varnothing=1$。证明闭式\n$$\ni(\\mathfrak{T}_k[w]) =\n\\frac{c}{2}\\left(\\prod_{j\\in H}(1+t_j)\\right)\n\\sum_{B\\subseteq L}\\min\\{t_B,t_{L\\setminus B}\\}\n- c\\,t_U.\n$$\n证明存在一个极大相交族使其权重达到该值，并证明每个极大相交族的权重都至少为该值。",
+          "title": "混合乘积权重下的加权独立支配数",
+          "value": "该闭式给出乘积权重的因子同时分布在一的两侧时，极大相交族的最小总权重。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elham Mehdi-Nezhad"
+        ],
+        "locator": "Section Seven, Problem Seven dot Two. Definition Two dot Two gives the type graph, and Section Four defines the objective for positive real weights.",
+        "path": "README.md",
+        "prior_credit": "Elham Mehdi-Nezhad posed the mixed-weight question and settled the two unmixed regimes in the cited preprint. The fixed Trureturing result supplies the closed form and an attaining family for all parameters of the original question.",
+        "revision": "f151e3851eb276372450434999367987695dbba6",
+        "sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1"
+      },
+      "state": "preparing",
+      "target_digest": "3c7e43687ca8ff268a3183b0a1e5a216bb17b727ee3f28232563002ccf44fca9"
+    }
+  }
 }
