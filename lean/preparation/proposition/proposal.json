@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 2$ be an integer and $U=[k]=\\{1,\\ldots,k\\}$. Let $\\mathcal{P}_k$ be the set of nonempty proper subsets of $U$. The type graph $\\mathfrak{T}_k$ has vertex set $\\mathcal{P}_k$ and joins two types when they are disjoint.",
+      "id": "ground-and-types",
+      "lean_fragment": "  ∀ (k : ℕ) (c : ℝ) (t : Fin k → ℝ),\n    2 ≤ k → 0 < c → (∀ j, 0 < t j) →\n    (∃ j, t j < 1) → (∃ j, 1 < t j) →\n    let ground : Finset (Fin k) := univ\n    let properTypes := ground.powerset.filter fun A => A.Nonempty ∧ A ≠ ground",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c,t_1,\\ldots,t_k$ be positive real numbers. Assume that $t_a<1<t_b$ for some $a,b\\in U$. The other factors may equal $1$.",
+      "id": "positive-mixed-factors",
+      "lean_fragment": "  ∀ (k : ℕ) (c : ℝ) (t : Fin k → ℝ),\n    2 ≤ k → 0 < c → (∀ j, 0 < t j) →\n    (∃ j, t j < 1) → (∃ j, 1 < t j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family $\\mathcal{F}\\subseteq\\mathcal{P}_k$ is intersecting if every two members meet, and maximal intersecting if it is maximal by inclusion among such families.",
+      "id": "maximal-intersecting-families",
+      "lean_fragment": "    let maximalIntersecting (F : Finset (Finset (Fin k))) : Prop :=\n      F ⊆ properTypes ∧ (F : Set (Finset (Fin k))).Intersecting ∧\n        ∀ E : Finset (Finset (Fin k)),\n          E ⊆ properTypes → (E : Set (Finset (Fin k))).Intersecting → F ⊆ E → E = F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give each type $A$ the weight $w(A)=c\\prod_{j\\in A}t_j$.\n\nA family $\\mathcal{F}\\subseteq\\mathcal{P}_k$ is intersecting if every two members meet, and maximal intersecting if it is maximal by inclusion among such families. For these real weights, $i(\\mathfrak{T}_k[w])$ is the minimum of $\\sum_{A\\in\\mathcal{F}}w(A)$ over maximal intersecting families.",
+      "id": "weighted-objective",
+      "lean_fragment": "    let productOn (A : Finset (Fin k)) : ℝ := ∏ j ∈ A, t j\n    let familyWeight (F : Finset (Finset (Fin k))) : ℝ :=\n      ∑ A ∈ F, c * productOn A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L=\\{j\\in U:t_j<1\\}$ and $H=U\\setminus L$. Write $t_B=\\prod_{j\\in B}t_j$, with $t_\\varnothing=1$. Establish the closed form\n$$\ni(\\mathfrak{T}_k[w]) =\n\\frac{c}{2}\\left(\\prod_{j\\in H}(1+t_j)\\right)\n\\sum_{B\\subseteq L}\\min\\{t_B,t_{L\\setminus B}\\}\n- c\\,t_U.\n$$",
+      "id": "closed-form",
+      "lean_fragment": "    let low := ground.filter fun j => t j < 1\n    let high := ground \\ low\n    let value : ℝ :=\n      (c / 2) * (∏ j ∈ high, (1 + t j)) *\n        (∑ B ∈ low.powerset, min (productOn B) (productOn (low \\ B))) -\n      c * productOn ground",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the displayed value is attained by a maximal intersecting family",
+      "id": "attainment",
+      "lean_fragment": "    (∃ F, maximalIntersecting F ∧ familyWeight F = value)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a lower bound for the weight of every maximal intersecting family.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "      ∀ F, maximalIntersecting F → value ≤ familyWeight F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f151e3851eb276372450434999367987695dbba6",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a closed form for the smallest total weight among maximal intersecting families of nonempty proper subsets. It asserts that one such family attains the value and that every such family has at least that weight.",
+      "credit": "Elham Mehdi-Nezhad posed the question and proved the two unmixed cases. The fixed Trureturing declaration supplies the mixed closed form, the lower bound, and an attaining family.",
+      "motivation": "The original paper determines the minimum when the multiplicative factors are all at most one or all at least one. Problem Seven dot Two asks for the exact minimum when both strict sides occur.",
+      "statement": "Determine the weighted independent domination number $i(\\mathfrak{T}_k[w])$ for the mixed multiplicative weights in the assumptions.\n\nLet $L=\\{j\\in U:t_j<1\\}$ and $H=U\\setminus L$. Write $t_B=\\prod_{j\\in B}t_j$, with $t_\\varnothing=1$. Establish the closed form\n$$\ni(\\mathfrak{T}_k[w]) =\n\\frac{c}{2}\\left(\\prod_{j\\in H}(1+t_j)\\right)\n\\sum_{B\\subseteq L}\\min\\{t_B,t_{L\\setminus B}\\}\n- c\\,t_U.\n$$\nProve that the displayed value is attained by a maximal intersecting family and is a lower bound for the weight of every maximal intersecting family.",
+      "title": "Exact independent domination number for mixed multiplicative weights"
+    },
+    "zh": {
+      "contribution": "冻结命题给出了非空真子集所组成的极大相交族的最小总权重的闭式。它要求存在一个极大相交族达到该值，并要求每一个极大相交族的总权重均不低于该值。",
+      "credit": "Elham Mehdi-Nezhad 提出了混合权重的原问题并证明了两种单侧情形。固定版本的 Trureturing 声明给出混合情形的闭式、下界和达到该值的相交族。",
+      "motivation": "原论文已求出乘积权重因子全都不超过一或全都不低于一时的最小值。第七节问题七点二进一步询问同时存在严格小于一与严格大于一的因子时的精确最小值。",
+      "statement": "求下述混合乘积权重下的加权独立支配数 $i(\\mathfrak{T}_k[w])$。\n\n令 $L=\\{j\\in U:t_j<1\\}$，$H=U\\setminus L$。记 $t_B=\\prod_{j\\in B}t_j$，约定 $t_\\varnothing=1$。证明闭式\n$$\ni(\\mathfrak{T}_k[w]) =\n\\frac{c}{2}\\left(\\prod_{j\\in H}(1+t_j)\\right)\n\\sum_{B\\subseteq L}\\min\\{t_B,t_{L\\setminus B}\\}\n- c\\,t_U.\n$$\n证明存在一个极大相交族使其权重达到该值，并证明每个极大相交族的权重都至少为该值。",
+      "title": "混合乘积权重下的加权独立支配数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-032720-E456-MixedWeightIndependentDominationMinimum",
+  "review_scope": {
+    "boundary_cases": "A size of two is allowed. Factors equal to one remain in the complement of the strictly subunit coordinates. The inner sum includes the empty and full subsets of the subunit coordinates. The feasible types exclude both the empty set and the full ground set.",
+    "correspondence": {
+      "conclusion": "For each input in this domain, the displayed product and sum expression is attained by one feasible family and is at most the total weight of every feasible family.",
+      "correspondence": "Lean uses all labels of the finite coordinate type, filters out the empty and full subsets, and uses the intersection condition for independence in the disjointness graph. An attained lower bound gives exactly the minimum defined in the paper.",
+      "definitions": "Definition Two dot Two gives the disjointness graph of nonempty proper subsets. Section Four interprets the positive real objective as the least sum of type weights over inclusion-maximal intersecting families.",
+      "hypotheses": "The ground set has at least two coordinates. The scale and every factor are positive real numbers. One factor is strictly below one and one is strictly above one. Other factors may equal one.",
+      "reviewer": "site-review-RFQM0HvlZrI0k335K78w9F_Y9_uOZMHN0dSjatenPH0",
+      "scope": "The frozen target covers the whole mixed domain of the single original question. The closed expression comes from the fixed Trureturing result. The paper answers the two unmixed domains in Theorem Four dot Four and Proposition Six dot Five.",
+      "source_statement": "Elham Mehdi-Nezhad asks for the weighted independent domination number in Problem Seven dot Two of the first arXiv version, under positive multiplicative weights with at least one factor strictly on each side of one."
+    },
+    "dependencies": "The frozen target is stated using Mathlib finite sets, reals, intersection, sums and products. The first arXiv version supplies the question and the definitions. The prior-solution citation identifies the separate pinned Trureturing theorem used in the proof adapter.",
+    "domains": "The size is a natural number with lower bound two. The scale and weights are real. Coordinate subsets and families are finite, and maximality ranges over all intersecting extensions within the proper type family.",
+    "nonvacuity": "Two coordinates with factors one half and two and with scale one satisfy the mixed assumptions. A family consisting of either singleton type is maximal at this size. The general attainment clause supplies feasibility at the displayed value for every allowed input.",
+    "preparer": "site-publication-f151e3851eb276372450434999367987695dbba6",
+    "reviewer": "site-review-RFQM0HvlZrI0k335K78w9F_Y9_uOZMHN0dSjatenPH0",
+    "source_sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1",
+    "target_digest": "3c7e43687ca8ff268a3183b0a1e5a216bb17b727ee3f28232563002ccf44fca9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Section Seven, Problem Seven dot Two. Definition Two dot Two gives the type graph, and Section Four defines the objective for positive real weights.",
+    "path": "README.md",
+    "prior_credit": "Elham Mehdi-Nezhad posed the mixed-weight question and settled the two unmixed regimes in the cited preprint. The fixed Trureturing result supplies the closed form and an attaining family for all parameters of the original question.",
+    "revision": "f151e3851eb276372450434999367987695dbba6",
+    "sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1"
+  },
+  "source_digest": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1",
+  "sources": {
+    "README.md": {
+      "sha256": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators Classical\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (c : ℝ) (t : Fin k → ℝ),\n    2 ≤ k → 0 < c → (∀ j, 0 < t j) →\n    (∃ j, t j < 1) → (∃ j, 1 < t j) →\n    let ground : Finset (Fin k) := univ\n    let properTypes := ground.powerset.filter fun A => A.Nonempty ∧ A ≠ ground\n    let maximalIntersecting (F : Finset (Finset (Fin k))) : Prop :=\n      F ⊆ properTypes ∧ (F : Set (Finset (Fin k))).Intersecting ∧\n        ∀ E : Finset (Finset (Fin k)),\n          E ⊆ properTypes → (E : Set (Finset (Fin k))).Intersecting → F ⊆ E → E = F\n    let productOn (A : Finset (Fin k)) : ℝ := ∏ j ∈ A, t j\n    let familyWeight (F : Finset (Finset (Fin k))) : ℝ :=\n      ∑ A ∈ F, c * productOn A\n    let low := ground.filter fun j => t j < 1\n    let high := ground \\ low\n    let value : ℝ :=\n      (c / 2) * (∏ j ∈ high, (1 + t j)) *\n        (∑ B ∈ low.powerset, min (productOn B) (productOn (low \\ B))) -\n      c * productOn ground\n    (∃ F, maximalIntersecting F ∧ familyWeight F = value) ∧\n      ∀ F, maximalIntersecting F → value ≤ familyWeight F\n",
+    "state": "preparing",
+    "target_digest": "3c7e43687ca8ff268a3183b0a1e5a216bb17b727ee3f28232563002ccf44fca9"
+  },
+  "target_id": "proposition"
+}

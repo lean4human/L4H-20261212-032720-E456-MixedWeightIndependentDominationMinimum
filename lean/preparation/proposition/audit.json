@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty and full subsets fail the type filter. At size two, exactly the two singleton subsets pass it.",
+      "clause": "ground-and-types",
+      "conclusion": "The family domain in Lean is the vertex set of the type graph. Intersecting types encode independence for the disjointness adjacency.",
+      "definitions": "The first positive labels in the paper correspond to finite type labels by subtracting one. The powerset filter keeps just the nonempty proper subsets.",
+      "dependencies": "Definition Two dot Two supplies the type graph. Mathlib supplies the finite ground set, powerset and filtering operations.",
+      "hypotheses": "The lower bound of two on the size is explicit. The strict mixed witnesses in the later hypothesis also force two distinct coordinates.",
+      "nonvacuity": "There are proper nonempty subsets at every admitted size because any singleton misses another coordinate.",
+      "quantifiers": "The target ranges over every natural size admitted by the bound and uses all coordinates of that size.",
+      "scope_and_credit": "Elham Mehdi-Nezhad specifies the type graph in the first arXiv version. The finite type relabelling preserves that object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A factor equal to one can occur away from the two witnesses. The two strict bounds prevent one coordinate from witnessing both comparisons.",
+      "clause": "positive-mixed-factors",
+      "conclusion": "The Lean implications admit precisely the real-valued mixed multiplicative inputs in Problem Seven dot Two.",
+      "definitions": "The two witnesses belong to the same ground set indexing the real factor function.",
+      "dependencies": "The strict inequalities come from the original question and use the order on Lean real numbers.",
+      "hypotheses": "The scale is strictly positive, all factors are strictly positive, and at least one factor occurs on each strict side of one.",
+      "nonvacuity": "A scale of one and factors one half and two on two coordinates satisfy every hypothesis of the mixed domain.",
+      "quantifiers": "The scale and factor function are arbitrary. Positivity quantifies over every coordinate and the two strict comparisons each require a witness.",
+      "scope_and_credit": "Problem Seven dot Two is the mixed question posed by Elham Mehdi-Nezhad. The two one-sided answers remain credited to that paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair condition permits the same type twice. Every admissible type is nonempty, so a type meets itself.",
+      "clause": "maximal-intersecting-families",
+      "conclusion": "The Lean predicate agrees with the feasible families defining the minimum in Section Four.",
+      "definitions": "The Lean Set Intersecting predicate tests non-disjointness after coercion. The final equality in the definition expresses maximality by inclusion.",
+      "dependencies": "Definition Two dot Two and Section Four provide disjointness and feasibility. Mathlib represents intersection and inclusion.",
+      "hypotheses": "Each selected member must lie in the proper type family. Each tested extension must lie there too and contain the chosen family.",
+      "nonvacuity": "A star consisting of all proper types through a fixed coordinate is feasible. Any outside type is disjoint from the singleton at that coordinate.",
+      "quantifiers": "Every pair of selected types must intersect, and maximality is tested against every intersecting extension inside the proper types.",
+      "scope_and_credit": "The paper defines the feasible families. The special threshold family from Trureturing is an attaining witness within this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight of a singleton type is the scale times its one factor. The empty product convention applies to the auxiliary product in the formula.",
+      "clause": "weighted-objective",
+      "conclusion": "The quantity compared in the attainment and lower-bound clauses is the same total weight that Section Four minimizes.",
+      "definitions": "The point weight is the scale times the coordinate product. The family weight is the finite sum of those point weights.",
+      "dependencies": "Problem Seven dot Two gives the product rule and Section Four gives the family sum and the real-weight interpretation.",
+      "hypotheses": "The scale and factors are positive reals, so every point weight on the proper types is positive real.",
+      "nonvacuity": "A singleton family of a singleton type at size two gives a defined real weight under the hypotheses.",
+      "quantifiers": "Products range over the coordinates of each type and sums range over the members of the whole feasible family.",
+      "scope_and_credit": "The weighted objective belongs to the original paper. The separate fixed result evaluates its minimum on the stated inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product over an empty coordinate set is one. The endpoint summands use that product, and the full-set weight is subtracted once.",
+      "clause": "closed-form",
+      "conclusion": "Lean uses half the scale times the displayed product and sum, followed by subtraction of the scale times the full-set product.",
+      "definitions": "Low uses a strict cutoff at one and high is its complement. Each summand is the lesser of the products on a subset and its complement within low.",
+      "dependencies": "The paper specifies the quantity to determine. The displayed expression is the value recorded in the pinned upstream definition and Blueprint.",
+      "hypotheses": "Both strict witnesses are present on the frozen domain. Neutral coordinates contribute a factor of two to the product over high.",
+      "nonvacuity": "The low set contains the witness below one, and high contains the witness above one. The sum and product are finite real expressions.",
+      "quantifiers": "The product ranges over high coordinates and the sum ranges over every subset of low coordinates, including its two endpoints.",
+      "scope_and_credit": "The formula is attributed to the fixed Trureturing solution. Elham Mehdi-Nezhad is credited with asking for the exact mixed minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential applies at the smallest allowed size and also when additional coordinates have factor one.",
+      "clause": "attainment",
+      "conclusion": "An attaining feasible family has total weight equal to the displayed value, giving the required upper side of the minimum.",
+      "definitions": "The witness uses the same maximality predicate, total real weight and candidate value as the rest of the frozen target.",
+      "dependencies": "Section Four defines the objective as a minimum. The fixed Trureturing theorem supplies the relevant feasible witness.",
+      "hypotheses": "The witness is obtained in the original strict mixed positive domain and must consist only of allowed types.",
+      "nonvacuity": "The witness makes the feasible domain nonempty at the proposed minimum. The fixed result supplies one from any low coordinate.",
+      "quantifiers": "For each allowed size, scale and factor function there exists at least one attaining maximal intersecting family.",
+      "scope_and_credit": "Attainment makes the exact-value answer faithful to the original question. The explicit threshold construction belongs to the prior solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality permits equality for several families and applies with neutral factors and at the smallest admitted size.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The displayed value is at most each feasible weight. Together with equality for a witness, this proves it is the minimum.",
+      "definitions": "The value and total weight in the inequality are the same definitions used in the attainment clause.",
+      "dependencies": "The fixed result equates the finite infimum with the formula. Each feasible family is a member of the finite collection used in that infimum.",
+      "hypotheses": "The weight comparison is conditioned on the family satisfying the full feasible predicate on the original mixed domain.",
+      "nonvacuity": "The attaining family makes the universal comparison over a nonempty collection, so the bound has the stated optimization meaning.",
+      "quantifiers": "For each allowed input the lower bound applies to every maximal intersecting family of proper types.",
+      "scope_and_credit": "This lower bound completes the answer to Elham Mehdi-Nezhad’s mixed question. The saved Trureturing citation supplies the proof direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92ab0b57c64186950b01735db5f6c44b58e122fba87bf9de9434cd9d9f804165",
+  "repository": "lean4human/L4H-20261212-032720-E456-MixedWeightIndependentDominationMinimum",
+  "reviewer_operation": "site-review-RFQM0HvlZrI0k335K78w9F_Y9_uOZMHN0dSjatenPH0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition Two dot Two fixes the finite proper types and disjointness adjacency. Section Four defines the positive real objective by inclusion-maximal intersecting families and their total weights. The single question in Problem Seven dot Two universally asks for that exact value when the scale and factors are positive and both strict sides of one occur. The frozen target retains every one of these restrictions and specifies a closed form through both an attaining family and a universal lower bound. The two one-sided regimes are reported by the paper as already settled, and the fixed Trureturing result is credited for the mixed formula.",
+  "source_digest": "99d78534408077a32c1c46d40774e05b5590f9172cf89caa350609021abd2ec1",
+  "target_id": "proposition"
+}
